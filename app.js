@@ -4,8 +4,6 @@
 import { MUSEUMS } from "./data/musees-bretagne.js";
 import { museumLabel, searchMuseums } from "./logic.js";
 
-
-
 const summary = document.querySelector("#resume");
 // La liste de la page, vide pour l'instant
 const list = document.querySelector("#liste");
@@ -14,23 +12,21 @@ const input = document.querySelector("#champ-recherche");
 // Le nombre de musées, dans le résumé
 
 function initiateList(loadedList) {
-  list.textContent =''
+  list.textContent = "";
   for (const museum of loadedList) {
     const item = document.createElement("li");
-    
+
     item.textContent = museumLabel(museum);
-    
+
     list.append(item);
   }
-  
+
   summary.textContent = `${loadedList.length} musées`;
 }
 
-initiateList(MUSEUMS)
-
+initiateList(MUSEUMS);
 
 input.addEventListener("input", () => {
-  const filtered = searchMuseums(MUSEUMS, input.value)
-  console.log(input.value);
+  const filtered = searchMuseums(MUSEUMS, input.value);
   initiateList(filtered);
 });

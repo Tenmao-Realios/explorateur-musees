@@ -88,16 +88,26 @@ input:focus-visible {
   list-style: none;
 }
 
+.museum p {
+  color: var(--couleur-texte);
+}
+
 .liste li {
   padding: var(--espace-1) 0;
   border-bottom: 1px solid var(--couleur-bordure);
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+}
+
+:hover.info-button {
+  cursor: pointer;
 }
 
 .liste li button {
   width: 100%;
   text-align: left;
   color: var(--couleur-texte);
-  background: var(--couleur-surface);
+  background: var(--couleur-accent);
   border-color: var(--couleur-surface);
 }
 

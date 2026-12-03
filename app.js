@@ -2,14 +2,11 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { MUSEUMS } from "./data/musees-bretagne.js";
-import { museumLabel, searchMuseums } from "./logic.js";
+import { museumLabel, searchMuseums, findMuseum } from "./logic.js";
 
 const summary = document.querySelector("#resume");
-// La liste de la page, vide pour l'instant
 const list = document.querySelector("#liste");
 const input = document.querySelector("#champ-recherche");
-
-// Le nombre de musées, dans le résumé
 
 function initiateList(loadedList) {
   list.textContent = "";

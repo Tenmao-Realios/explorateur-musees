@@ -17,24 +17,24 @@ export function searchMuseums(museums, query) {
   const array = [];
   for (const museum of museums) {
     if (
-      museum.Ville.trim().toLowerCase().includes(query.toLowerCase()) ===
+      museum.Ville.trim().toLowerCase().includes(query.trim().toLowerCase()) ===
         true ||
-      museum.Nom_officiel.trim().toLowerCase().includes(query.toLowerCase()) ===
-        true
+      museum.Nom_officiel.trim()
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()) === true
     ) {
       array.push(museum);
     }
   }
   if (query.trim() === "") {
-    return museums;
+    return [...museums];
   }
   return array;
 }
 
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
 export function findMuseum(museums, id) {
-  // TODO: replace the line below with your code.
-  return undefined;
+  return museums.find((museum) => museum.Identifiant === id);
 }
 
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.

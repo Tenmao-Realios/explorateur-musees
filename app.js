@@ -12,10 +12,18 @@ function initiateList(loadedList) {
   list.textContent = "";
   for (const museum of loadedList) {
     const item = document.createElement("li");
+    const name = document.createElement("p");
+    const button = document.createElement("button");
 
-    item.textContent = museumLabel(museum);
+    item.classList.add("museum");
+    button.id = museum.Identifiant;
+    button.classList.add("info-button");
+    name.textContent = museumLabel(museum);
 
     list.append(item);
+    item.append(name);
+    item.append(button);
+    console.log(item);
   }
 
   summary.textContent = `${loadedList.length} musées`;
@@ -26,4 +34,29 @@ initiateList(MUSEUMS);
 input.addEventListener("input", () => {
   const filtered = searchMuseums(MUSEUMS, input.value);
   initiateList(filtered);
+  return filtered;
+});
+
+let currentMuseum = "";
+const info = document.createElement("section");
+
+list.addEventListener("click", (object) => {
+  info.textContent = "";
+
+  const postalCode = document.createElement("p");
+  const phone = document.createElement("p");
+  const link = document.createElement("p");
+
+  currentMuseum = findMuseum(MUSEUMS, object.target.id);
+
+  const selected = document.querySelector(`#${currentMuseum.Identifiant}`);
+
+  postalCode.textContent = `Code Postal : ${currentMuseum.Code_postal}`;
+  phone.textContent = `Téléphone : ${currentMuseum.Telephone}`;
+  link.textContent = `Url : ${currentMuseum.URL}`;
+
+  selected.closest(".museum").append(info);
+  info.append(postalCode);
+  info.append(phone);
+  info.append(link);
 });

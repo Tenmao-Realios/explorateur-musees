@@ -1,8 +1,28 @@
 // Project #1 — the display: it reads and writes the page. Checked in the browser, not by the tests.
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
-import { MUSEUMS } from "./data/musees-bretagne.js";
+//import { MUSEUMS } from "./data/musees-bretagne.js";
 import { museumLabel, searchMuseums, findMuseum } from "./logic.js";
+
+async function getData() {
+  const url =
+    "https://tabular-api.data.gouv.fr/api/resources/5ccd6238-4fb0-4b2c-b14a-581909489320/data/?Region__exact=Bretagne&page_size=200";
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Erreur`);
+    }
+
+    const result = await response.json();
+    return result;
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+const museumData = await getData();
+const MUSEUMS = museumData.data;
 
 const summary = document.querySelector("#resume");
 const list = document.querySelector("#liste");
@@ -18,6 +38,7 @@ function initiateList(loadedList) {
     item.classList.add("museum");
     button.id = museum.Identifiant;
     button.classList.add("info-button");
+    button.type = "button"
     name.textContent = museumLabel(museum);
 
     list.append(item);
@@ -41,22 +62,24 @@ let currentMuseum = "";
 const info = document.createElement("section");
 
 list.addEventListener("click", (object) => {
-  info.textContent = "";
+  if (object.target.type === "button") {
+    info.textContent = "";
 
-  const postalCode = document.createElement("p");
-  const phone = document.createElement("p");
-  const link = document.createElement("p");
+    const postalCode = document.createElement("p");
+    const phone = document.createElement("p");
+    const link = document.createElement("p");
 
-  currentMuseum = findMuseum(MUSEUMS, object.target.id);
+    currentMuseum = findMuseum(MUSEUMS, object.target.id);
 
-  const selected = document.querySelector(`#${currentMuseum.Identifiant}`);
+    const selected = document.querySelector(`#${currentMuseum.Identifiant}`);
 
-  postalCode.textContent = `Code Postal : ${currentMuseum.Code_postal}`;
-  phone.textContent = `Téléphone : ${currentMuseum.Telephone}`;
-  link.textContent = `Url : ${currentMuseum.URL}`;
+    postalCode.textContent = `Code Postal : ${currentMuseum.Code_postal}`;
+    phone.textContent = `Téléphone : ${currentMuseum.Telephone}`;
+    link.textContent = `Url : ${currentMuseum.URL}`;
 
-  selected.closest(".museum").append(info);
-  info.append(postalCode);
-  info.append(phone);
-  info.append(link);
+    selected.closest(".museum").append(info);
+    info.append(postalCode);
+    info.append(phone);
+    info.append(link);
+}
 });

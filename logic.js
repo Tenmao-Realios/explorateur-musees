@@ -37,6 +37,24 @@ export function findMuseum(museums, id) {
   return museums.find((museum) => museum.Identifiant === id);
 }
 
+
+// T1 : le compteur, par exemple '12 musées sur 34'
+export function resultSummary(shownCount, totalCount) {
+  // Aucun musée : le message de US-2
+  if (shownCount === 0) {
+    // return renvoie le texte et arrete la fonction
+    return 'Aucun musée ne correspond.';
+  }
+  // Un seul musée : le singulier
+  if (shownCount === 1) {
+    // Gabarit de texte : le total se place dans le texte
+    return `1 musée sur ${totalCount}`;
+  }
+  // Plusieurs musées : le pluriel
+  return `${shownCount} musées sur ${totalCount}`;
+}
+
+
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
 // Exemple : { 'Finistère': 13, 'Morbihan': 10, … }. Un tableau vide donne {}.
 export function countByDepartment(museums) {

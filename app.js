@@ -2,7 +2,7 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 //import { MUSEUMS } from "./data/musees-bretagne.js";
-import { museumLabel, searchMuseums, findMuseum } from "./logic.js";
+import { museumLabel, searchMuseums, findMuseum, resultSummary } from "./logic.js";
 
 async function getData() {
   const url =
@@ -27,6 +27,7 @@ const MUSEUMS = museumData.data;
 const summary = document.querySelector("#resume");
 const list = document.querySelector("#liste");
 const input = document.querySelector("#champ-recherche");
+const error = document.querySelector("#erreur-recherche")
 
 function initiateList(loadedList) {
   list.textContent = "";
@@ -47,7 +48,8 @@ function initiateList(loadedList) {
     console.log(item);
   }
 
-  summary.textContent = `${loadedList.length} musées`;
+  // T1 : le compteur, le nombre affiche sur le total
+  summary.textContent = resultSummary(loadedList.length, MUSEUMS.length);
 }
 
 initiateList(MUSEUMS);
@@ -82,4 +84,17 @@ list.addEventListener("click", (object) => {
     info.append(phone);
     info.append(link);
 }
+});
+
+
+// T2 : le bouton qui efface la recherche
+const clearButton = document.querySelector("#effacer");
+// Au clic : on vide le champ et on affiche tout
+clearButton.addEventListener('click', () => {
+  // Le champ redevient vide
+  input.value = '';
+  // Plus de message d'erreur
+  error.textContent = '';
+  // La liste complete, comme au chargement
+  initiateList(MUSEUMS);
 });

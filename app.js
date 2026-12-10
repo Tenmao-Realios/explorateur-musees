@@ -10,14 +10,12 @@ async function getData() {
 
   try {
     const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Erreur`);
-    }
 
     const result = await response.json();
     return result;
   } catch (error) {
-    console.error(error.message);
+    const errorMessage = document.querySelector("#erreur-recherche");
+    errorMessage.textContent = `${error.name} : ${error.message}`;
   }
 }
 
@@ -38,7 +36,7 @@ function initiateList(loadedList) {
     item.classList.add("museum");
     button.id = museum.Identifiant;
     button.classList.add("info-button");
-    button.type = "button"
+    button.type = "button";
     name.textContent = museumLabel(museum);
 
     list.append(item);
@@ -81,5 +79,5 @@ list.addEventListener("click", (object) => {
     info.append(postalCode);
     info.append(phone);
     info.append(link);
-}
+  }
 });

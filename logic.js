@@ -51,16 +51,15 @@ export function resultSummary(shownCount, totalCount) {
   return `${shownCount} musées sur ${totalCount}`;
 }
 
+//T3
 export function filterByDepartment(museums, filter) {
   const array = [];
-  for (const museum of museums)
-    if (museum.Departement === filter.value) {
-      array.push(museum);
-    }
-
-  if (filter.value === "") {
+  if (filter === "") {
     return [...museums];
-  }
+  } else for (const museum of museums)
+      if (museum.Departement === filter) {
+        array.push(museum);
+      }
 
   return array;
 }

@@ -2,7 +2,17 @@
 
 ## What it does
 
-This page lets you search for a museum by it's name or the name of the city it's in to learn it's ZIP code, phone number and the URL of it's website. They can be filtered by department.
+This page displays a list of museums in Brittany loaded from an API whith a search bar and filtering options to explore it. Each museum has basic information displayed such as their name, location and the URL to their website.
+
+## Features
+- US-1: list of museums (name and city), with a summary
+- US-2: search by name or city
+- US-3: details of a museum, usable with the keyboard
+- US-4: live data from the API, with a clear message if it fails
+
+## Screenshots
+![Desktop view, 1280 px](captures/web.png)
+![Mobile view, 375 px](captures/mobile.png)
 
 ## Data source and licence
 
@@ -21,5 +31,4 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 `node --test projet-1-t3.test.js`
 
 ## AI usage
-
-Only the CS50.ai chatbot was used.
+Only the CS50.ai chatbot was used to figure out concepts we were still struggling with.

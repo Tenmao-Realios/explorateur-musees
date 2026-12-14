@@ -14,14 +14,54 @@ export function museumLabel({ Nom_officiel: name, Ville: city }) {
 // OU la ville contient query, sans tenir compte des majuscules ni des espaces autour.
 // Une recherche vide ('' ou '   ') renvoie une copie de tous les musées.
 export function searchMuseums(museums, query) {
-  // TODO: replace the line below with your code.
-  return [];
+  const array = [];
+  const search = query.trim().toLowerCase();
+  for (const museum of museums) {
+    if (
+      museum.Ville.trim().toLowerCase().includes(search) ||
+      museum.Nom_officiel.trim().toLowerCase().includes(search)
+    ) {
+      array.push(museum);
+    }
+  }
+  if (query.trim() === "") {
+    return [...museums];
+  }
+  return array;
 }
 
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
 export function findMuseum(museums, id) {
-  // TODO: replace the line below with your code.
-  return undefined;
+  return museums.find((museum) => museum.Identifiant === id);
+}
+
+// T1 : le compteur, par exemple '12 musées sur 34'
+export function resultSummary(shownCount, totalCount) {
+  // Aucun musée : le message de US-2
+  if (shownCount === 0) {
+    // return renvoie le texte et arrete la fonction
+    return "Aucun musée ne correspond.";
+  }
+  // Un seul musée : le singulier
+  if (shownCount === 1) {
+    // Gabarit de texte : le total se place dans le texte
+    return `1 musée sur ${totalCount}`;
+  }
+  // Plusieurs musées : le pluriel
+  return `${shownCount} musées sur ${totalCount}`;
+}
+
+//T3
+export function filterByDepartment(museums, filter) {
+  const array = [];
+  if (filter === "") {
+    return [...museums];
+  } else for (const museum of museums)
+      if (museum.Departement === filter) {
+        array.push(museum);
+      }
+
+  return array;
 }
 
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.

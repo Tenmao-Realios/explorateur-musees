@@ -64,9 +64,32 @@ export function filterByDepartment(museums, filter) {
   return array;
 }
 
+// T5 : un nouveau tableau, avec ou sans cet identifiant
+export function toggleFavorite(favorites, id) {
+  // Déjà favori : on le retire (filter)
+  if (favorites.includes(id)) {
+    // Tous les favoris, sauf celui-ci
+    return favorites.filter((favorite) => favorite !== id);
+  }
+  // Pas encore favori : on l'ajoute à la fin
+  return [...favorites, id];
+}
+
+// T5 : le texte du compteur
+export function favoritesLabel(count) {
+  // Aucun favori
+  if (count === 0) {
+    return 'Aucun favori';
+  }
+  // Un seul, ou plusieurs
+  return count === 1 ? '1 favori' : `${count} favoris`;
+}
+
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
 // Exemple : { 'Finistère': 13, 'Morbihan': 10, … }. Un tableau vide donne {}.
 export function countByDepartment(museums) {
   // TODO: replace the line below with your code.
   return {};
 }
+
+

@@ -8,7 +8,10 @@ import {
   findMuseum,
   resultSummary,
   filterByDepartment,
+  toggleFavorite,
+  favoritesLabel
 } from "./logic.js";
+import { FAVORITES_KEY, readFavorites } from "./favorites.js";
 
 async function getData() {
   const url =
@@ -25,6 +28,8 @@ async function getData() {
   }
 }
 
+let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
+
 const museumData = await getData();
 const MUSEUMS = museumData.data;
 
@@ -34,6 +39,7 @@ const input = document.querySelector("#champ-recherche");
 const error = document.querySelector("#erreur-recherche");
 const search = document.querySelector("#recherche");
 const selection = document.querySelector("#filtre-departement");
+const favoritesText = document.querySelector('#favoris');
 
 function initiateList(loadedList) {
   list.textContent = "";
@@ -47,6 +53,28 @@ function initiateList(loadedList) {
     button.classList.add("info-button");
     button.type = "button";
     name.textContent = museumLabel(museum);
+
+    // T5 : un second bouton, pour les favoris
+    const favoriteButton = document.createElement('button');
+    // type button : il n'envoie aucun formulaire
+    favoriteButton.type = 'button';
+    // Son texte dépend des favoris
+    favoriteButton.textContent = favorites.includes(museum.Identifiant) ? 'Retirer des favoris' : 'Ajouter aux favoris';
+    // Au clic : ajouter ou retirer, puis mettre à jour
+    favoriteButton.addEventListener('click', () => {
+      // Un nouveau tableau, avec ou sans ce musée
+      favorites = toggleFavorite(favorites, museum.Identifiant);
+      
+      // US-7 : le tableau en JSON, rangé sous la clé du projet
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+      
+      // Le texte du bouton change
+      favoriteButton.textContent = favorites.includes(museum.Identifiant) ? 'Retirer des favoris' : 'Ajouter aux favoris';
+      // Le compteur change
+      favoritesText.textContent = favoritesLabel(favorites.length);
+    });
+    // Le bouton rejoint la ligne du musée
+    item.append(favoriteButton);
 
     list.append(item);
     item.append(name);
@@ -109,3 +137,5 @@ clearButton.addEventListener("click", () => {
   // La liste complete, comme au chargement
   initiateList(MUSEUMS);
 });
+
+favoritesText.textContent = favoritesLabel(favorites.length);
